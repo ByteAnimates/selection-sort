@@ -120,39 +120,6 @@ def main() -> None:
     )
 
 
-# ── the claims above, checked ────────────────────────────────────────────────────
-
-# It sorts, and it sorts in place, returning the same list it was handed.
-_a = list(VALUES)
-assert selection_sort(_a) == sorted(VALUES)
-assert _a == sorted(VALUES), 'selection_sort should sort in place'
-
-# CLAIM 1: exactly n-1 swaps, always. The swap on the last line is unconditional — when
-# the smallest remaining value is already in place the array swaps a slot with itself —
-# so the count is a property of the length and nothing else.
-for _data in ([], [1], sorted(VALUES), sorted(VALUES, reverse=True), VALUES, [7] * 6):
-    _, _swaps = counts(_data)
-    assert _swaps == max(0, len(_data) - 1), _data
-
-# CLAIM 2: it never speeds up. Sorted, reversed and shuffled all cost the same.
-_expected = len(VALUES) * (len(VALUES) - 1) // 2
-assert {counts(d)[0] for d in (sorted(VALUES), sorted(VALUES, reverse=True), VALUES)} == {_expected}
-
-# The comparative half of claim 1, stated correctly. Selection sort wins on the WORST
-# input and loses on the best one, which is the whole nuance:
-assert counts(sorted(VALUES, reverse=True))[1] < bubble_swaps(sorted(VALUES, reverse=True))
-assert counts(sorted(VALUES))[1] > bubble_swaps(sorted(VALUES)) == 0
-
-# The sorted region really is final — once a value is placed it never moves again.
-_frames = sort_with_passes(VALUES)
-for _i, _row in enumerate(_frames[1:], 1):
-    assert _row[:_i] == _frames[-1][:_i], 'a placed value moved again'
-
-# Edge cases the five-element demo never reaches.
-assert selection_sort([]) == []
-assert selection_sort([1]) == [1]
-assert selection_sort([3, 3, 3]) == [3, 3, 3]
-assert selection_sort([2, 1]) == [1, 2]
 
 if __name__ == '__main__':
     main()

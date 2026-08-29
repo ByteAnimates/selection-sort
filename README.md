@@ -7,6 +7,7 @@ The working code from the [@ByteAnimates](https://www.facebook.com/ByteAnimates)
 ```bash
 python3 selection_sort.py
 python3 main.py
+python3 test_selection_sort.py
 ```
 
 No dependencies. Python 3.9+.
@@ -31,6 +32,7 @@ def selection_sort(a):
 | --- | --- |
 | `main.py` | run this — the demo, with real inputs and the claims asserted |
 | `selection_sort.py` | the reel snippet, generated from the episode |
+| `test_selection_sort.py` | the properties, checked — they survive a rewrite |
 
 ---
 
