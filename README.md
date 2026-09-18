@@ -5,8 +5,8 @@
 The working code from the [@ByteAnimates](https://www.facebook.com/ByteAnimates) reel.
 
 ```bash
-python3 selection_sort.py
 python3 main.py
+python3 selection_sort.py
 python3 test_selection_sort.py
 ```
 
@@ -30,7 +30,7 @@ def selection_sort(a):
 
 | | |
 | --- | --- |
-| `main.py` | run this — the demo, with real inputs and the claims asserted |
+| `main.py` | run this — the demo, with real inputs and real output |
 | `selection_sort.py` | the reel snippet, generated from the episode |
 | `test_selection_sort.py` | the properties, checked — they survive a rewrite |
 
